@@ -134,7 +134,11 @@ When a task card is dragged and dropped to a new index within the same column or
 ## 8. Application Screenshots
 
 > *Add your captured screenshots to a `screenshots/` folder and link them below before submitting:*
-* **Login Screen:** `![Login Screen](./screenshots/login.png)`
-* **Dashboard View:** `![Dashboard](./screenshots/dashboard.png)`
-* **Kanban Board & Drag-and-Drop:** `![Kanban Board](./screenshots/board.png)`
-* **Task Detail Modal & Comments:** `![Task Modal](./screenshots/task-modal.png)`
+* **Login Screen:** `<img width="1020" height="659" alt="image" src="https://github.com/user-attachments/assets/d1475886-467d-4d47-a9a9-281c41ea58eb" />
+`
+* **Dashboard View:** `<img width="1021" height="649" alt="image" src="https://github.com/user-attachments/assets/aba3f9a1-e7b2-4457-a49e-b68c8df10113" />
+`
+* **Kanban Board & Drag-and-Drop:** `<img width="1016" height="644" alt="image" src="https://github.com/user-attachments/assets/1440b1b9-8e3a-4387-9b88-cdbff48732d3" />
+`
+* **Task Detail Modal & Comments:** `<img width="1014" height="641" alt="image" src="https://github.com/user-attachments/assets/07339e48-5d2a-4910-8744-a1b83393474e" />
+`
