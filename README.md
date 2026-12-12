@@ -133,12 +133,11 @@ When a task card is dragged and dropped to a new index within the same column or
 
 ## 8. Application Screenshots
 
-> *Add your captured screenshots to a `screenshots/` folder and link them below before submitting:*
-* **Login Screen:** `<img width="1020" height="659" alt="image" src="https://github.com/user-attachments/assets/d1475886-467d-4d47-a9a9-281c41ea58eb" />
-`
-* **Dashboard View:** `<img width="1021" height="649" alt="image" src="https://github.com/user-attachments/assets/aba3f9a1-e7b2-4457-a49e-b68c8df10113" />
-`
-* **Kanban Board & Drag-and-Drop:** `<img width="1016" height="644" alt="image" src="https://github.com/user-attachments/assets/1440b1b9-8e3a-4387-9b88-cdbff48732d3" />
-`
-* **Task Detail Modal & Comments:** `<img width="1014" height="641" alt="image" src="https://github.com/user-attachments/assets/07339e48-5d2a-4910-8744-a1b83393474e" />
-`
+* **Login Screen:** <img width="1016" height="637" alt="Login Screen" src="https://github.com/user-attachments/assets/67c1fa9b-9811-4d6c-9f75-24efe1f2ce4f" />
+
+* **Dashboard View:** <img width="1015" height="644" alt="Dashboard View" src="https://github.com/user-attachments/assets/e0a01f5a-65d8-425f-a668-20449d481577" />
+
+* **Kanban Board & Drag-and-Drop:** <img width="1019" height="643" alt="Kanban Board   Drag-and-Drop" src="https://github.com/user-attachments/assets/435c0269-6cb1-4357-ab48-fefb2023c192" />
+
+* **Task Detail Modal & Comments:** <img width="1014" height="641" alt="Task Detail Modal   Comments" src="https://github.com/user-attachments/assets/bbaa7db8-0a20-4cf8-9fb6-3f358b078c3b" />
+
