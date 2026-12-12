@@ -141,3 +141,10 @@ When a task card is dragged and dropped to a new index within the same column or
 
 * **Task Detail Modal & Comments:** <img width="1014" height="641" alt="Task Detail Modal   Comments" src="https://github.com/user-attachments/assets/bbaa7db8-0a20-4cf8-9fb6-3f358b078c3b" />
 
+## 👨‍💻 Author
+
+**Gaurav Rajesh Shirsath**  
+
+[GitHub](https://github.com/MrGaurav695)
+
+---
