@@ -1,0 +1,269 @@
+{
+  "info": {
+    "name": "TaskBoard Kanban REST API",
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "description": "Complete REST API collection for TaskBoard MVP covering Auth, Boards, Members, Columns, Tasks, Search, and Comments.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "token", "value": "" },
+    { "key": "boardId", "value": "1" },
+    { "key": "columnId", "value": "1" },
+    { "key": "taskId", "value": "1" },
+    { "key": "commentId", "value": "1" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{token}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test Intern\",\n  \"email\": \"intern@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/register"
+          }
+        },
+        {
+          "name": "Login User (Auto-sets Token)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const res = pm.response.json();",
+                  "if (res.token) {",
+                  "  pm.collectionVariables.set('token', res.token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": "{{baseUrl}}/api/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Boards & Members",
+      "item": [
+        {
+          "name": "Get User Boards",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/boards"
+          }
+        },
+        {
+          "name": "Create Board",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sprint 1 Board\",\n  \"description\": \"MVP Development Tracking\"\n}"
+            },
+            "url": "{{baseUrl}}/api/boards"
+          }
+        },
+        {
+          "name": "Get Board Details (Columns, Tasks, Members)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/boards/{{boardId}}"
+          }
+        },
+        {
+          "name": "Update Board (Owner Only)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Product Launch Q4 (Updated)\",\n  \"description\": \"Updated board description\"\n}"
+            },
+            "url": "{{baseUrl}}/api/boards/{{boardId}}"
+          }
+        },
+        {
+          "name": "Add Board Member by Email (Owner Only)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"intern@example.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/boards/{{boardId}}/members"
+          }
+        },
+        {
+          "name": "Remove Board Member (Owner Only)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/boards/{{boardId}}/members/3"
+          }
+        },
+        {
+          "name": "Delete Board (Owner Only)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/boards/{{boardId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Columns",
+      "item": [
+        {
+          "name": "Add Column",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Code Review\"\n}"
+            },
+            "url": "{{baseUrl}}/api/boards/{{boardId}}/columns"
+          }
+        },
+        {
+          "name": "Rename / Reorder Column",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"QA & Review\",\n  \"position\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/columns/{{columnId}}"
+          }
+        },
+        {
+          "name": "Delete Column (Owner Only)",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/columns/{{columnId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Tasks & Search",
+      "item": [
+        {
+          "name": "Create Task in Column",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Write unit tests\",\n  \"description\": \"Cover auth and task move routes\",\n  \"priority\": \"High\",\n  \"due_date\": \"2026-12-20\",\n  \"assignee_id\": 2\n}"
+            },
+            "url": "{{baseUrl}}/api/columns/{{columnId}}/tasks"
+          }
+        },
+        {
+          "name": "Get Task Details & Comments",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Update Task Fields",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Write API & integration tests\",\n  \"description\": \"Test unauthorized access responses\",\n  \"priority\": \"Medium\",\n  \"due_date\": \"2026-12-22\",\n  \"assignee_id\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Move / Reorder Task (Drag & Drop)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"columnId\": 2,\n  \"position\": 0\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}/move"
+          }
+        },
+        {
+          "name": "Search & Filter Board Tasks",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/boards/{{boardId}}/tasks?q=API&priority=High&assignee=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "boards", "{{boardId}}", "tasks"],
+              "query": [
+                { "key": "q", "value": "API" },
+                { "key": "priority", "value": "High" },
+                { "key": "assignee", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Comments",
+      "item": [
+        {
+          "name": "Add Comment to Task",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"Verified JWT middleware returns 403 for non-members.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}/comments"
+          }
+        },
+        {
+          "name": "Delete Own Comment",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/comments/{{commentId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

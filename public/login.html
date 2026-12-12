@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login – TaskBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/ui.js"></script>
+</head>
+<body>
+  <div class="auth-shell">
+    <aside class="auth-aside">
+      <a href="/login.html" class="brand">
+        <span class="brand-mark"><i data-icon="kanban" data-size="18"></i></span> TaskBoard
+      </a>
+      <div>
+        <div class="aside-copy">
+          <h2>Plan it. Move it.<br />Ship it.</h2>
+          <p>A simple kanban workspace for your team. Organise tasks, assign owners and track progress in one place.</p>
+        </div>
+        <div class="mock-board" style="margin-top:32px;" aria-hidden="true">
+          <div class="mock-col"><b></b>
+            <div class="mock-card hi"><i></i><i></i></div>
+            <div class="mock-card"><i></i><i></i></div>
+          </div>
+          <div class="mock-col"><b></b>
+            <div class="mock-card"><i></i><i></i></div>
+          </div>
+          <div class="mock-col"><b></b>
+            <div class="mock-card ok"><i></i><i></i></div>
+            <div class="mock-card ok"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="aside-foot">© TaskBoard</div>
+    </aside>
+
+    <main class="auth-main">
+      <button class="icon-btn theme-corner" data-theme-toggle aria-label="Toggle theme">
+        <span class="only-light"><i data-icon="moon" data-size="18"></i></span>
+        <span class="only-dark"><i data-icon="sun" data-size="18"></i></span>
+      </button>
+
+      <div class="auth-card">
+        <a href="/login.html" class="brand mobile-brand">
+          <span class="brand-mark"><i data-icon="kanban" data-size="18"></i></span> TaskBoard
+        </a>
+        <h1>Welcome back</h1>
+        <p class="subtitle">Sign in to continue to your boards.</p>
+
+        <div id="errorMsg" class="error-msg" role="alert"></div>
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email">Email</label>
+            <div class="input-icon">
+              <span class="field-icon"><i data-icon="mail" data-size="17"></i></span>
+              <input type="email" id="email" required placeholder="alice@example.com" autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-icon has-action">
+              <span class="field-icon"><i data-icon="lock" data-size="17"></i></span>
+              <input type="password" id="password" required placeholder="Enter your password" autocomplete="current-password" />
+              <button type="button" class="icon-btn field-action" data-toggle-pass="password" aria-label="Show password"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-lg btn-block">Log in</button>
+        </form>
+        <div class="auth-footer">
+          Don't have an account? <a href="/register.html">Create one</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

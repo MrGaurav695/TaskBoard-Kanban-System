@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Board – TaskBoard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/ui.js"></script>
+</head>
+<body class="board-page">
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="/dashboard.html" class="back-link" aria-label="Back to boards"><i data-icon="arrow-left" data-size="18"></i></a>
+      <a href="/dashboard.html" class="brand">
+        <span class="brand-mark"><i data-icon="kanban" data-size="18"></i></span> TaskBoard
+      </a>
+    </div>
+    <div class="nav-right">
+      <div class="user-menu" id="userMenu"></div>
+    </div>
+  </nav>
+
+  <div class="board-toolbar">
+    <div class="toolbar-left">
+      <h1 id="boardTitle" class="board-title">Loading...</h1>
+      <button id="renameBoardBtn" class="icon-btn" style="display:none;" title="Rename board" aria-label="Rename board">
+        <i data-icon="pencil" data-size="16"></i>
+      </button>
+      <span class="divider"></span>
+      <div id="memberAvatars" class="avatar-group"></div>
+      <button id="openMembersBtn" class="btn btn-light btn-sm"><i data-icon="users" data-size="15"></i> Members</button>
+      <div class="progress" id="progress" hidden>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressText"></span>
+      </div>
+    </div>
+    <div class="toolbar-right">
+      <div class="input-icon">
+        <span class="field-icon"><i data-icon="search" data-size="16"></i></span>
+        <input type="text" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks" />
+        <span class="kbd-hint"><kbd>/</kbd></span>
+      </div>
+      <select id="priorityFilter" aria-label="Filter by priority">
+        <option value="">All priorities</option>
+        <option value="High">High</option>
+        <option value="Medium">Medium</option>
+        <option value="Low">Low</option>
+      </select>
+      <select id="assigneeFilter" aria-label="Filter by assignee">
+        <option value="">All assignees</option>
+      </select>
+    </div>
+  </div>
+
+  <div id="boardCanvas" class="board-canvas">
+    <div class="skeleton skel-col"></div>
+    <div class="skeleton skel-col"></div>
+    <div class="skeleton skel-col"></div>
+  </div>
+
+  <!-- Task Detail Modal -->
+  <div id="taskModal" class="modal-backdrop">
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-header">
+        <h3 id="taskModalTitle">Task details</h3>
+        <button class="icon-btn" id="closeTaskModalBtn" aria-label="Close"><i data-icon="x" data-size="18"></i></button>
+      </div>
+      <form id="taskEditForm" class="task-form">
+        <div class="task-form-main">
+          <div class="form-group">
+            <label for="editTaskTitle">Title *</label>
+            <input type="text" id="editTaskTitle" class="task-title-input" required />
+          </div>
+          <div class="form-group">
+            <label for="editTaskDesc">Description</label>
+            <textarea id="editTaskDesc" rows="5" placeholder="Add more detail..."></textarea>
+          </div>
+        </div>
+        <div class="task-form-side">
+          <div class="form-group">
+            <label for="editTaskPriority">Priority</label>
+            <select id="editTaskPriority">
+              <option value="Low">Low</option>
+              <option value="Medium">Medium</option>
+              <option value="High">High</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="editTaskDue">Due date</label>
+            <input type="date" id="editTaskDue" />
+          </div>
+          <div class="form-group">
+            <label for="editTaskAssignee">Assignee</label>
+            <select id="editTaskAssignee"></select>
+          </div>
+          <div class="form-group">
+            <label for="editTaskColumn">Column</label>
+            <select id="editTaskColumn"></select>
+          </div>
+        </div>
+        <div class="task-form-actions">
+          <button type="button" id="deleteTaskBtn" class="btn btn-light" style="color:var(--danger)">
+            <i data-icon="trash" data-size="16"></i> Delete
+          </button>
+          <button type="submit" class="btn"><i data-icon="check" data-size="16"></i> Save changes</button>
+        </div>
+      </form>
+
+      <div class="modal-section">
+        <h4><i data-icon="message" data-size="17"></i> Comments <span class="count" id="commentCount">0</span></h4>
+        <form id="commentForm" class="inline-form">
+          <input type="text" id="commentInput" placeholder="Write a comment..." required />
+          <button type="submit" class="btn"><i data-icon="send" data-size="15"></i> Post</button>
+        </form>
+        <div id="commentsList"></div>
+      </div>
+
+      <div class="modal-section">
+        <h4><i data-icon="activity" data-size="17"></i> Activity</h4>
+        <div id="activityList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Members Modal -->
+  <div id="membersModal" class="modal-backdrop">
+    <div class="modal modal-md" role="dialog" aria-modal="true" aria-labelledby="membersTitle">
+      <div class="modal-header">
+        <h3 id="membersTitle">Board members</h3>
+        <button class="icon-btn" id="closeMembersModalBtn" aria-label="Close"><i data-icon="x" data-size="18"></i></button>
+      </div>
+      <form id="addMemberForm" class="inline-form" style="display:none;">
+        <input type="email" id="memberEmailInput" placeholder="Invite by email..." required />
+        <button type="submit" class="btn"><i data-icon="user-plus" data-size="16"></i> Invite</button>
+      </form>
+      <div id="membersList"></div>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/board.js"></script>
+</body>
+</html>
